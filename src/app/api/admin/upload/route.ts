@@ -20,6 +20,9 @@ const MAX_BYTES = { image: 20 * 1024 * 1024, video: 50 * 1024 * 1024 };
 
 function check(type: string, size: number): { ext: string } | { error: string } {
   const ext = ALLOWED[type];
+  if (/^image\/hei[cf]/i.test(type)) {
+    return { error: "iPhone (HEIC) photos need to be saved as JPEG first." };
+  }
   if (!ext) return { error: "Unsupported file type (images, or MP4/WebM video)." };
   const kind = type.startsWith("video/") ? "video" : "image";
   if (size > MAX_BYTES[kind]) {
