@@ -21,9 +21,14 @@ function Tile({
   aspect,
   className = "",
   priority = false,
+  feature = false,
+  label,
 }: {
   entry: LookEntry;
-  /** Mobile aspect ratio (desktop fills its row via md:h-full). */
+  label?: string;
+  /** The large first tile, which always shows its full caption. */
+  feature?: boolean;
+  /** Tile aspect ratio; the feature tile overrides it to fill two rows on desktop. */
   aspect: string;
   className?: string;
   priority?: boolean;
@@ -64,7 +69,7 @@ function Tile({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-70px" }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className={`group relative overflow-hidden ${aspect} md:aspect-auto md:h-full ${className}`}
+      className={`group relative overflow-hidden ${aspect} ${className}`}
     >
       {showImg ? (
         <motion.div style={{ y }} className="absolute inset-x-0 -top-[10%] h-[120%]">
@@ -100,13 +105,22 @@ function Tile({
         </>
       )}
 
-      {/* scrim for caption legibility */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/85 via-night/15 to-transparent" />
+      {/* scrim for caption legibility, deep enough for light garments */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/90 via-night/30 to-transparent to-70%" />
 
-      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-        <p className="eyebrow">{entry.kicker}</p>
-        <h3 className="mt-1 font-display text-2xl text-cream sm:text-3xl">{entry.title}</h3>
-        <p className="mt-1 max-w-sm text-sm text-cream/70">{entry.caption}</p>
+      {label && (
+        <span className="pointer-events-none absolute left-3 top-3 z-10 bg-night/70 px-2.5 py-1 text-[11px] font-medium text-cream backdrop-blur sm:left-4 sm:top-4">
+          {label}
+        </span>
+      )}
+
+      <div className={`absolute inset-x-0 bottom-0 ${feature ? "p-5 sm:p-6" : "p-4 sm:p-6"}`}>
+        <p className={`eyebrow ${feature ? "" : "hidden sm:block"}`}>{entry.kicker}</p>
+        <h3 className={`font-display text-cream ${feature ? "mt-1 text-2xl sm:text-3xl" : "text-xl sm:mt-1 sm:text-3xl"}`}>
+          {entry.title}
+        </h3>
+        {/* Small tiles are too narrow on phones for the caption; the title carries them. */}
+        <p className={`mt-1 max-w-sm text-sm text-cream/80 ${feature ? "" : "hidden sm:block"}`}>{entry.caption}</p>
         {entry.itemId && (
           <Link
             href={`/items/${entry.itemId}`}
@@ -128,11 +142,14 @@ export default function Lookbook({
   eyebrow = "The Edit",
   title = "Styled for the season",
   subtitle = "A closer look at how each piece wears — from grand entrances to quiet evenings.",
+  tileLabel,
 }: {
   entries: LookEntry[];
   eyebrow?: string;
   title?: string;
   subtitle?: string;
+  /** Small tag in each tile's corner, e.g. whose closet the look is from. */
+  tileLabel?: string;
 }) {
   if (!entries || entries.length === 0) return null;
 
@@ -146,14 +163,18 @@ export default function Lookbook({
         <p className="max-w-sm text-mute">{subtitle}</p>
       </div>
 
-      <div className="mt-10 grid gap-4 md:auto-rows-[15rem] md:grid-cols-4">
+      {/* Portrait tiles: the first is the large feature (two columns, two rows), the
+          rest are 4:5 and flow beside and below it, so any number of tiles composes. */}
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         {entries.map((entry, i) => (
           <Tile
             key={entry.id}
             entry={entry}
             priority={i === 0}
-            aspect={i === 0 ? "aspect-[4/5]" : "aspect-[16/10]"}
-            className={i === 0 ? "md:col-span-2 md:row-span-2" : "md:col-span-2"}
+            feature={i === 0}
+            label={tileLabel}
+            aspect="aspect-[4/5]"
+            className={i === 0 ? "col-span-2 md:row-span-2 md:aspect-auto md:h-full" : ""}
           />
         ))}
       </div>

@@ -5,7 +5,7 @@
  * `image`. Drop a file at that path under `public/lookbook/` (or point `image`
  * at an uploaded file) and the tile upgrades to the photo automatically —
  * no code change needed. Recommended: clean editorial / lifestyle shots,
- * roughly portrait 4:5 for features and landscape 16:10 for the rest.
+ * portrait, roughly 4:5 (tiles crop to 4:5; keep ~15% headroom above the subject).
  */
 export type LookEntry = {
   id: string;
@@ -25,50 +25,43 @@ export type LookEntry = {
 
 export const lookbook: LookEntry[] = [
   {
-    id: "grand-entrance",
-    kicker: "Wedding season",
-    title: "The Grand Entrance",
-    caption: "Heirloom silks and hand-worked zari for the day everyone remembers.",
-    accent: "#A8536B",
-    image: "/lookbook/wedding-feature.jpg",
-    video: "/videos/lehenga-turn.mp4",
-    itemId: "garad-silk-saree",
+    id: "rose-anarkali",
+    kicker: "Mehndi & sangeet",
+    title: "Rose & Olive",
+    caption: "A deep rose anarkali with woven gold motifs, finished with an olive dupatta.",
+    accent: "#B23A5A",
+    image: "/lookbook/rose-anarkali.jpg",
   },
   {
-    id: "after-dark",
+    id: "teal-gharara",
     kicker: "Reception",
     title: "After Dark",
-    caption: "Deep jewel tones that catch the light.",
-    accent: "#5A4A86",
-    image: "/lookbook/reception.jpg",
-    video: "/videos/lehenga-turn.mp4",
-    itemId: "royal-anarkali-suit",
+    caption: "Deep teal and a rose gharara, with a hand-embellished yoke that catches the light.",
+    accent: "#2F5A5E",
+    image: "/lookbook/teal-gharara.jpg",
   },
   {
-    id: "marigold-hour",
-    kicker: "Mehndi",
-    title: "Marigold Hour",
-    caption: "Easy drape, golden warmth.",
-    accent: "#C99A52",
-    image: "/lookbook/mehndi.jpg",
-    itemId: "marigold-tant-saree",
+    id: "ivory-jacket-set",
+    kicker: "Wedding season",
+    title: "Ivory Hour",
+    caption: "A sheer ivory jacket set, embroidered with pearls and gold palms.",
+    accent: "#CDBFA6",
+    image: "/lookbook/ivory-jacket-set.jpg",
   },
   {
-    id: "quiet-edit",
+    id: "gold-yoke-kurta",
+    kicker: "Dinners & soirées",
+    title: "Gold Thread",
+    caption: "A dark kurta with a maroon yoke worked in gold thread.",
+    accent: "#7A2232",
+    image: "/lookbook/gold-yoke-kurta.jpg",
+  },
+  {
+    id: "printed-skirt",
     kicker: "Everyday luxe",
-    title: "The Quiet Edit",
-    caption: "Understated weaves for dinners, soirées, and slow Sundays.",
-    accent: "#3E8C82",
-    image: "/lookbook/everyday.jpg",
-    itemId: "dhakai-jamdani-saree",
-  },
-  {
-    id: "the-details",
-    kicker: "Finishing touches",
-    title: "The Details",
-    caption: "Potli bags and gold that complete the look.",
-    accent: "#C9A24B",
-    image: "/lookbook/details.jpg",
-    itemId: "gold-potli-bag",
+    title: "Colour Story",
+    caption: "A printed lehenga skirt and a crisp red shirt: festive without the fuss.",
+    accent: "#2C6FB0",
+    image: "/lookbook/printed-skirt.jpg",
   },
 ];
