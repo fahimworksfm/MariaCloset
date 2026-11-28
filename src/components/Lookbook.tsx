@@ -22,8 +22,10 @@ function Tile({
   className = "",
   priority = false,
   feature = false,
+  label,
 }: {
   entry: LookEntry;
+  label?: string;
   /** The large first tile, which always shows its full caption. */
   feature?: boolean;
   /** Tile aspect ratio; the feature tile overrides it to fill two rows on desktop. */
@@ -106,6 +108,12 @@ function Tile({
       {/* scrim for caption legibility, deep enough for light garments */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/90 via-night/30 to-transparent to-70%" />
 
+      {label && (
+        <span className="pointer-events-none absolute left-3 top-3 z-10 bg-night/70 px-2.5 py-1 text-[11px] font-medium text-cream backdrop-blur sm:left-4 sm:top-4">
+          {label}
+        </span>
+      )}
+
       <div className={`absolute inset-x-0 bottom-0 ${feature ? "p-5 sm:p-6" : "p-4 sm:p-6"}`}>
         <p className={`eyebrow ${feature ? "" : "hidden sm:block"}`}>{entry.kicker}</p>
         <h3 className={`font-display text-cream ${feature ? "mt-1 text-2xl sm:text-3xl" : "text-xl sm:mt-1 sm:text-3xl"}`}>
@@ -134,11 +142,14 @@ export default function Lookbook({
   eyebrow = "The Edit",
   title = "Styled for the season",
   subtitle = "A closer look at how each piece wears — from grand entrances to quiet evenings.",
+  tileLabel,
 }: {
   entries: LookEntry[];
   eyebrow?: string;
   title?: string;
   subtitle?: string;
+  /** Small tag in each tile's corner, e.g. whose closet the look is from. */
+  tileLabel?: string;
 }) {
   if (!entries || entries.length === 0) return null;
 
@@ -161,6 +172,7 @@ export default function Lookbook({
             entry={entry}
             priority={i === 0}
             feature={i === 0}
+            label={tileLabel}
             aspect="aspect-[4/5]"
             className={i === 0 ? "col-span-2 md:row-span-2 md:aspect-auto md:h-full" : ""}
           />

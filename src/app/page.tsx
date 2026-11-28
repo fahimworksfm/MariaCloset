@@ -83,7 +83,12 @@ export default async function Home() {
           </div>
         </section>
 
-        <Lookbook entries={looks} />
+        <Lookbook
+          entries={looks}
+          eyebrow={`From ${siteConfig.ownerName}'s closet`}
+          subtitle={`Looks from ${siteConfig.ownerName}'s own wardrobe, from mehndi mornings to the reception.`}
+          tileLabel={`${siteConfig.ownerName}'s closet`}
+        />
 
         {/* How it works */}
         <section id="how" className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-28 sm:px-8">
