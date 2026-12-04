@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Rail from "@/components/Rail";
+import Rail3D from "@/components/Rail3D";
 import Lookbook from "@/components/Lookbook";
 import HeroVideo from "@/components/HeroVideo";
 import Reveal from "@/components/Reveal";
@@ -79,7 +79,7 @@ export default async function Home() {
             </Link>
           </div>
           <div className="mx-auto max-w-7xl">
-            <Rail items={items} />
+            <Rail3D items={items} />
           </div>
         </section>
 
